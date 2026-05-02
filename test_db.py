@@ -80,6 +80,32 @@ def create_test_database():
         VALUES (?, ?, ?, ?)
     ''', orders)
     
+    cursor.execute('''
+        CREATE TABLE "order details" (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            order_id INTEGER,
+            "special note" TEXT,
+            "price with tax" REAL
+        )
+    ''')
+    
+    cursor.execute('''
+        CREATE TABLE "table""with""quotes" (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            value TEXT
+        )
+    ''')
+    
+    cursor.execute('''
+        INSERT INTO "order details" (order_id, "special note", "price with tax")
+        VALUES (1, '加急配送', 105.00), (2, '易碎品', 200.50)
+    ''')
+    
+    cursor.execute('''
+        INSERT INTO "table""with""quotes" (value)
+        VALUES ('测试1'), ('测试2')
+    ''')
+    
     conn.commit()
     conn.close()
     
@@ -89,6 +115,8 @@ def create_test_database():
     print("  - users: id, username, email, created_at, is_active")
     print("  - products: id, name, price, stock, category, description")
     print("  - orders: id, user_id, product_id, quantity, total_price, order_date")
+    print("  - order details: 含空格的表名测试")
+    print("  - table\"with\"quotes: 含双引号的表名测试")
 
 
 if __name__ == "__main__":
